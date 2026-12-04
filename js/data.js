@@ -66,64 +66,64 @@ const Store = (() => {
 
   /* ============ DELIVERY PRICES — ALL 58 WILAYAS (DZD) ============ */
   const DEFAULT_DELIVERY_PRICES = [
-    { code: '01', ar: 'أدرار', en: 'Adrar', price: 1200 },
-    { code: '02', ar: 'الشلف', en: 'Chlef', price: 600 },
-    { code: '03', ar: 'الأغواط', en: 'Laghouat', price: 800 },
-    { code: '04', ar: 'أم البواقي', en: 'Oum El Bouaghi', price: 700 },
-    { code: '05', ar: 'باتنة', en: 'Batna', price: 700 },
-    { code: '06', ar: 'بجاية', en: 'Béjaïa', price: 600 },
-    { code: '07', ar: 'بسكرة', en: 'Biskra', price: 800 },
-    { code: '08', ar: 'بشار', en: 'Béchar', price: 1200 },
-    { code: '09', ar: 'البليدة', en: 'Blida', price: 400 },
-    { code: '10', ar: 'البويرة', en: 'Bouira', price: 500 },
-    { code: '11', ar: 'تمنراست', en: 'Tamanrasset', price: 1500 },
-    { code: '12', ar: 'تبسة', en: 'Tébessa', price: 800 },
-    { code: '13', ar: 'تلمسان', en: 'Tlemcen', price: 800 },
-    { code: '14', ar: 'تيارت', en: 'Tiaret', price: 700 },
-    { code: '15', ar: 'تيزي وزو', en: 'Tizi Ouzou', price: 500 },
-    { code: '16', ar: 'الجزائر', en: 'Algiers', price: 400 },
-    { code: '17', ar: 'الجلفة', en: 'Djelfa', price: 700 },
-    { code: '18', ar: 'جيجل', en: 'Jijel', price: 600 },
-    { code: '19', ar: 'سطيف', en: 'Sétif', price: 600 },
-    { code: '20', ar: 'سعيدة', en: 'Saïda', price: 800 },
-    { code: '21', ar: 'سكيكدة', en: 'Skikda', price: 600 },
-    { code: '22', ar: 'سيدي بلعباس', en: 'Sidi Bel Abbès', price: 800 },
-    { code: '23', ar: 'عنابة', en: 'Annaba', price: 600 },
-    { code: '24', ar: 'قالمة', en: 'Guelma', price: 700 },
-    { code: '25', ar: 'قسنطينة', en: 'Constantine', price: 600 },
-    { code: '26', ar: 'المدية', en: 'Médéa', price: 500 },
-    { code: '27', ar: 'مستغانم', en: 'Mostaganem', price: 700 },
-    { code: '28', ar: 'المسيلة', en: 'M\'sila', price: 700 },
-    { code: '29', ar: 'معسكر', en: 'Mascara', price: 700 },
-    { code: '30', ar: 'ورقلة', en: 'Ouargla', price: 1000 },
-    { code: '31', ar: 'وهران', en: 'Oran', price: 700 },
-    { code: '32', ar: 'البيض', en: 'El Bayadh', price: 1000 },
-    { code: '33', ar: 'إليزي', en: 'Illizi', price: 1500 },
-    { code: '34', ar: 'برج بوعريريج', en: 'Bordj Bou Arréridj', price: 600 },
-    { code: '35', ar: 'بومرداس', en: 'Boumerdès', price: 400 },
-    { code: '36', ar: 'الطارف', en: 'El Tarf', price: 700 },
-    { code: '37', ar: 'تندوف', en: 'Tindouf', price: 1500 },
-    { code: '38', ar: 'تيسمسيلت', en: 'Tissemsilt', price: 700 },
-    { code: '39', ar: 'الوادي', en: 'El Oued', price: 900 },
-    { code: '40', ar: 'خنشلة', en: 'Khenchela', price: 800 },
-    { code: '41', ar: 'سوق أهراس', en: 'Souk Ahras', price: 700 },
-    { code: '42', ar: 'تيبازة', en: 'Tipaza', price: 400 },
-    { code: '43', ar: 'ميلة', en: 'Mila', price: 600 },
-    { code: '44', ar: 'عين الدفلى', en: 'Aïn Defla', price: 600 },
-    { code: '45', ar: 'النعامة', en: 'Naâma', price: 1000 },
-    { code: '46', ar: 'عين تموشنت', en: 'Aïn Témouchent', price: 800 },
-    { code: '47', ar: 'غرداية', en: 'Ghardaïa', price: 900 },
-    { code: '48', ar: 'غليزان', en: 'Relizane', price: 700 },
-    { code: '49', ar: 'تيميمون', en: 'Timimoun', price: 1400 },
-    { code: '50', ar: 'برج باجي مختار', en: 'Bordj Badji Mokhtar', price: 1600 },
-    { code: '51', ar: 'أولاد جلال', en: 'Ouled Djellal', price: 900 },
-    { code: '52', ar: 'بني عباس', en: 'Béni Abbès', price: 1300 },
-    { code: '53', ar: 'عين صالح', en: 'In Salah', price: 1400 },
-    { code: '54', ar: 'عين قزام', en: 'In Guezzam', price: 1600 },
-    { code: '55', ar: 'توقرت', en: 'Touggourt', price: 900 },
-    { code: '56', ar: 'جانت', en: 'Djanet', price: 1500 },
-    { code: '57', ar: 'المغير', en: 'El M\'Ghair', price: 900 },
-    { code: '58', ar: 'المنيعة', en: 'El Meniaa', price: 1000 },
+    { code: '01', ar: 'أدرار', fr: 'Adrar', price: 1200 },
+    { code: '02', ar: 'الشلف', fr: 'Chlef', price: 600 },
+    { code: '03', ar: 'الأغواط', fr: 'Laghouat', price: 800 },
+    { code: '04', ar: 'أم البواقي', fr: 'Oum El Bouaghi', price: 700 },
+    { code: '05', ar: 'باتنة', fr: 'Batna', price: 700 },
+    { code: '06', ar: 'بجاية', fr: 'Béjaïa', price: 600 },
+    { code: '07', ar: 'بسكرة', fr: 'Biskra', price: 800 },
+    { code: '08', ar: 'بشار', fr: 'Béchar', price: 1200 },
+    { code: '09', ar: 'البليدة', fr: 'Blida', price: 400 },
+    { code: '10', ar: 'البويرة', fr: 'Bouira', price: 500 },
+    { code: '11', ar: 'تمنراست', fr: 'Tamanrasset', price: 1500 },
+    { code: '12', ar: 'تبسة', fr: 'Tébessa', price: 800 },
+    { code: '13', ar: 'تلمسان', fr: 'Tlemcen', price: 800 },
+    { code: '14', ar: 'تيارت', fr: 'Tiaret', price: 700 },
+    { code: '15', ar: 'تيزي وزو', fr: 'Tizi Ouzou', price: 500 },
+    { code: '16', ar: 'الجزائر', fr: 'Alger', price: 400 },
+    { code: '17', ar: 'الجلفة', fr: 'Djelfa', price: 700 },
+    { code: '18', ar: 'جيجل', fr: 'Jijel', price: 600 },
+    { code: '19', ar: 'سطيف', fr: 'Sétif', price: 600 },
+    { code: '20', ar: 'سعيدة', fr: 'Saïda', price: 800 },
+    { code: '21', ar: 'سكيكدة', fr: 'Skikda', price: 600 },
+    { code: '22', ar: 'سيدي بلعباس', fr: 'Sidi Bel Abbès', price: 800 },
+    { code: '23', ar: 'عنابة', fr: 'Annaba', price: 600 },
+    { code: '24', ar: 'قالمة', fr: 'Guelma', price: 700 },
+    { code: '25', ar: 'قسنطينة', fr: 'Constantine', price: 600 },
+    { code: '26', ar: 'المدية', fr: 'Médéa', price: 500 },
+    { code: '27', ar: 'مستغانم', fr: 'Mostaganem', price: 700 },
+    { code: '28', ar: 'المسيلة', fr: 'M\'Sila', price: 700 },
+    { code: '29', ar: 'معسكر', fr: 'Mascara', price: 700 },
+    { code: '30', ar: 'ورقلة', fr: 'Ouargla', price: 1000 },
+    { code: '31', ar: 'وهران', fr: 'Oran', price: 700 },
+    { code: '32', ar: 'البيض', fr: 'El Bayadh', price: 1000 },
+    { code: '33', ar: 'إليزي', fr: 'Illizi', price: 1500 },
+    { code: '34', ar: 'برج بوعريريج', fr: 'Bordj Bou Arréridj', price: 600 },
+    { code: '35', ar: 'بومرداس', fr: 'Boumerdès', price: 400 },
+    { code: '36', ar: 'الطارف', fr: 'El Tarf', price: 700 },
+    { code: '37', ar: 'تندوف', fr: 'Tindouf', price: 1500 },
+    { code: '38', ar: 'تيسمسيلت', fr: 'Tissemsilt', price: 700 },
+    { code: '39', ar: 'الوادي', fr: 'El Oued', price: 900 },
+    { code: '40', ar: 'خنشلة', fr: 'Khenchela', price: 800 },
+    { code: '41', ar: 'سوق أهراس', fr: 'Souk Ahras', price: 700 },
+    { code: '42', ar: 'تيبازة', fr: 'Tipaza', price: 400 },
+    { code: '43', ar: 'ميلة', fr: 'Mila', price: 600 },
+    { code: '44', ar: 'عين الدفلى', fr: 'Aïn Defla', price: 600 },
+    { code: '45', ar: 'النعامة', fr: 'Naâma', price: 1000 },
+    { code: '46', ar: 'عين تموشنت', fr: 'Aïn Témouchent', price: 800 },
+    { code: '47', ar: 'غرداية', fr: 'Ghardaïa', price: 900 },
+    { code: '48', ar: 'غليزان', fr: 'Relizane', price: 700 },
+    { code: '49', ar: 'تيميمون', fr: 'Timimoun', price: 1400 },
+    { code: '50', ar: 'برج باجي مختار', fr: 'Bordj Badji Mokhtar', price: 1600 },
+    { code: '51', ar: 'أولاد جلال', fr: 'Ouled Djellal', price: 900 },
+    { code: '52', ar: 'بني عباس', fr: 'Béni Abbès', price: 1300 },
+    { code: '53', ar: 'عين صالح', fr: 'In Salah', price: 1400 },
+    { code: '54', ar: 'عين قزام', fr: 'In Guezzam', price: 1600 },
+    { code: '55', ar: 'توقرت', fr: 'Touggourt', price: 900 },
+    { code: '56', ar: 'جانت', fr: 'Djanet', price: 1500 },
+    { code: '57', ar: 'المغير', fr: 'El M\'Ghair', price: 900 },
+    { code: '58', ar: 'المنيعة', fr: 'El Meniaa', price: 1000 },
   ];
 
   // Get localized category name
@@ -300,7 +300,10 @@ const Store = (() => {
     const prices = getDeliveryPrices();
     const w = prices.find(p => p.code === wilayaCode);
     if (!w) return '';
-    return I18n.lang() === 'ar' ? w.ar : w.en;
+    if (I18n.lang() === 'ar') return w.ar;
+    if (w.fr) return w.fr;
+    if (w.code === '16' && w.en === 'Algiers') return 'Alger';
+    return w.en || w.ar || '';
   }
 
   /* ============ PRODUCTS ============ */
@@ -331,11 +334,13 @@ const Store = (() => {
   }
 
   function getProductName(product) {
-    return I18n.productName(product.id);
+    const translated = I18n.productName(product.id);
+    if (translated && translated !== product.id) return translated;
+    return product.name || product.id;
   }
 
   function getProductDesc(product) {
-    return I18n.productDesc(product.id);
+    return I18n.productDesc(product.id) || product.desc || '';
   }
 
   function getFeatured() {
@@ -356,8 +361,8 @@ const Store = (() => {
     if (!query || query.length < 1) return [];
     const q = query.toLowerCase();
     return getProducts().filter(p => {
-      const name = I18n.productName(p.id).toLowerCase();
-      const desc = I18n.productDesc(p.id).toLowerCase();
+      const name = getProductName(p).toLowerCase();
+      const desc = getProductDesc(p).toLowerCase();
       const catName = getCategoryName(p.category).toLowerCase();
       return name.includes(q) || desc.includes(q) || catName.includes(q) || p.category.includes(q);
     });

@@ -20,7 +20,6 @@ const Header = (() => {
     _cleanupGlobalListeners();
 
     const currentLang = I18n.lang();
-    const langLabel = currentLang === 'ar' ? 'EN' : 'ع';
 
     el.innerHTML = `
       <div class="header-inner">
@@ -29,10 +28,14 @@ const Header = (() => {
           ${I18n.t('site.name')}
         </a>
         <div class="header-actions">
-          <button type="button" id="search-toggle" aria-label="Search">
+          <button type="button" id="search-toggle" aria-label="${I18n.t('search.label')}">
             <span class="material-symbols-rounded">search</span>
           </button>
-          <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch Language">${langLabel}</button>
+          <button type="button" class="lang-toggle" id="lang-toggle" aria-label="${I18n.t('lang.switch')}">
+            <span class="lang-toggle__opt ${currentLang === 'ar' ? 'active' : ''}">العربية</span>
+            <span class="lang-toggle__sep">/</span>
+            <span class="lang-toggle__opt ${currentLang === 'fr' ? 'active' : ''}">Français</span>
+          </button>
         </div>
       </div>
       <!-- Search drawer -->
@@ -41,7 +44,7 @@ const Header = (() => {
           <input type="text" class="search-bar__input" id="search-input"
             placeholder="${I18n.t('search.ph')}" autocomplete="off" inputmode="search" enterkeyhint="search" />
           <span class="search-bar__icon material-symbols-rounded">search</span>
-          <button type="button" class="search-bar__clear" id="search-clear" style="display:none" aria-label="Clear">
+          <button type="button" class="search-bar__clear" id="search-clear" style="display:none" aria-label="${I18n.t('search.clear')}">
             <span class="material-symbols-rounded" style="font-size:20px">close</span>
           </button>
         </div>
@@ -127,7 +130,7 @@ const Header = (() => {
         e.stopPropagation();
 
         const currentLang = I18n.lang();
-        const newLang = currentLang === 'ar' ? 'en' : 'ar';
+        const newLang = currentLang === 'ar' ? 'fr' : 'ar';
 
         // Visual feedback
         langToggle.classList.add('lang-toggle--switching');
@@ -197,7 +200,7 @@ const Header = (() => {
 
     // Check if Store exists
     if (!window.Store) {
-      container.innerHTML = '<p style="padding:20px;color:var(--clr-muted);text-align:center">Store not loaded</p>';
+      container.innerHTML = `<p style="padding:20px;color:var(--clr-muted);text-align:center">${I18n.t('store.not.loaded')}</p>`;
       return;
     }
 

@@ -175,7 +175,7 @@ const AdminPage = (() => {
         <div class="img-upload-grid" id="img-grid">
           ${images.map((src, i) => `
             <div class="img-upload-thumb">
-              <img src="${src}" alt="Image ${i + 1}" />
+              <img src="${src}" alt="${I18n.t('admin.images')} ${i + 1}" />
               <button class="img-upload-thumb__remove" data-remove-img="${i}" title="${I18n.t('admin.delete')}">✕</button>
               <span class="img-upload-thumb__order">${i + 1}</span>
             </div>
@@ -345,8 +345,9 @@ const AdminPage = (() => {
   function _ordersTab(orders) {
     if (!orders.length) return `<p style="text-align:center;padding:32px;color:var(--clr-muted)">${I18n.t('admin.no.orders')}</p>`;
     return orders.map(o => {
-      const date = new Date(o.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-      const wilayaInfo = o.customer?.wilayaName ? ` · ${o.customer.wilayaName}` : '';
+      const date = new Date(o.date).toLocaleDateString(I18n.lang() === 'ar' ? 'ar-DZ' : 'fr-FR', { month: 'short', day: 'numeric' });
+      const wilayaDisplay = o.customer?.wilaya ? Store.getWilayaName(o.customer.wilaya) : (o.customer?.wilayaName || '');
+      const wilayaInfo = wilayaDisplay ? ` · ${wilayaDisplay}` : '';
       const deliveryInfo = o.deliveryPrice ? ` (${I18n.t('checkout.delivery')}: ${I18n.formatPrice(o.deliveryPrice)})` : '';
       return `<div class="order-card" style="margin:0 0 10px">
         <div class="order-card__header">
@@ -379,7 +380,7 @@ const AdminPage = (() => {
             <div class="delivery-price-row" data-wilaya="${w.code}">
               <div class="delivery-price-row__info">
                 <span class="delivery-price-row__code">${w.code}</span>
-                <span class="delivery-price-row__name">${I18n.lang() === 'ar' ? w.ar : w.en}</span>
+                <span class="delivery-price-row__name">${Store.getWilayaName(w.code)}</span>
               </div>
               <div class="delivery-price-row__input-wrap">
                 <input type="number" class="delivery-price-input" data-wilaya-price="${w.code}" value="${w.price}" min="0" step="50" />
@@ -406,9 +407,9 @@ const AdminPage = (() => {
     return `<div style="background:var(--clr-white);border-radius:var(--radius-md);padding:20px;box-shadow:var(--shadow-sm)">
       <h3 style="font-size:1rem;margin-bottom:16px">${I18n.t('admin.add')}</h3>
       <form id="add-product-form">
-        <div class="form-group"><label>Name</label><input type="text" id="new-name" required placeholder="Product name" /></div>
-        <div class="form-group"><label>Price (DZD)</label><input type="number" id="new-price" step="10" min="0" required placeholder="1500" /></div>
-        <div class="form-group"><label>Category</label>
+        <div class="form-group"><label>${I18n.t('admin.add.name')}</label><input type="text" id="new-name" required placeholder="${I18n.t('admin.add.name.ph')}" /></div>
+        <div class="form-group"><label>${I18n.t('admin.add.price')}</label><input type="number" id="new-price" step="10" min="0" required placeholder="1500" /></div>
+        <div class="form-group"><label>${I18n.t('admin.add.category')}</label>
           <select id="new-category" style="width:100%;padding:12px;border:2px solid var(--clr-sand);border-radius:var(--radius-md)">
             ${Store.CATEGORIES.map(c => `<option value="${c.slug}">${Store.getCategoryName(c.slug)}</option>`).join('')}
           </select>
@@ -487,7 +488,7 @@ const AdminPage = (() => {
 
     // Reset to defaults
     document.getElementById('reset-delivery-prices')?.addEventListener('click', () => {
-      ConfirmDialog.show(I18n.t('admin.delivery.reset') + '?', () => {
+      ConfirmDialog.show(I18n.t('admin.delivery.reset.confirm'), () => {
         Store.saveDeliveryPrices(null); // Will trigger Firebase to use defaults on next load
         activeTab = 'delivery';
         _renderDashboard(container);
@@ -545,7 +546,7 @@ const AdminPage = (() => {
 
       const newId = 'custom-' + Date.now().toString(36);
       const products = Store.getProducts();
-      products.push({ id: newId, price, category, images: [] });
+      products.push({ id: newId, name, price, category, images: [] });
       Store.saveProducts(products);
 
       // Save images for the new product to Firebase
@@ -567,7 +568,7 @@ const AdminPage = (() => {
     const canAdd = _newProductImages.length < 4;
     grid.innerHTML = _newProductImages.map((src, i) => `
       <div class="img-upload-thumb">
-        <img src="${src}" alt="New ${i + 1}" />
+        <img src="${src}" alt="${I18n.t('admin.images')} ${i + 1}" />
         <button type="button" class="img-upload-thumb__remove" data-remove-new="${i}">✕</button>
         <span class="img-upload-thumb__order">${i + 1}</span>
       </div>

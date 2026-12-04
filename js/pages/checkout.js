@@ -77,7 +77,7 @@ const CheckoutPage = (() => {
             <label for="cust-wilaya">${I18n.t('checkout.wilaya')}</label>
             <select id="cust-wilaya" class="checkout-select" required>
               <option value="">${I18n.t('checkout.wilaya.ph')}</option>
-              ${wilayas.map(w => `<option value="${w.code}">${w.code} - ${I18n.lang() === 'ar' ? w.ar : w.en}</option>`).join('')}
+              ${wilayas.map(w => `<option value="${w.code}">${w.code} - ${Store.getWilayaName(w.code)}</option>`).join('')}
             </select>
             <span class="error-msg">${I18n.t('checkout.wilaya.err')}</span>
           </div>
@@ -198,7 +198,7 @@ const CheckoutPage = (() => {
       const cart = Store.getCart();
       const items = cart.map(ci => {
         const p = Store.getProduct(ci.productId);
-        return { name: Store.getProductName(p), price: p.price, quantity: ci.quantity };
+        return { productId: p.id, name: Store.getProductName(p), price: p.price, quantity: ci.quantity };
       });
 
       const order = Store.saveOrder({

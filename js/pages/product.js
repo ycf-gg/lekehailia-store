@@ -8,7 +8,7 @@ const ProductPage = (() => {
   function render(container, productId) {
     const product = Store.getProduct(productId);
     if (!product) {
-      container.innerHTML = `<div class="page-bg" style="display:flex;align-items:center;justify-content:center;min-height:60vh"><p style="color:var(--clr-muted)">Product not found</p></div>`;
+      container.innerHTML = `<div class="page-bg" style="display:flex;align-items:center;justify-content:center;min-height:60vh"><p style="color:var(--clr-muted)">${I18n.t('product.not.found')}</p></div>`;
       return;
     }
 

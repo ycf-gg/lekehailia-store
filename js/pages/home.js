@@ -12,7 +12,7 @@ const HomePage = (() => {
           <span class="hero-mobile__badge">${I18n.t('hero.badge')}</span>
           <h1>${I18n.t('hero.title').replace('\n', '<br>')}</h1>
           <p class="hero-mobile__desc">${I18n.t('hero.desc')}</p>
-          <a href="#/categories" class="hero-mobile__btn">${I18n.t('hero.shop')} →</a>
+          <a href="#/categories" class="hero-mobile__btn">${I18n.t('hero.shop')} ${I18n.isRTL() ? '←' : '→'}</a>
         </div>
       </section>
 
@@ -43,7 +43,7 @@ const HomePage = (() => {
       </div>
 
       <!-- FOOTER -->
-      <footer class="site-footer" role="contentinfo"></footer>
+      <footer id="site-footer" class="site-footer" role="contentinfo"></footer>
     `;
 
     // Load featured products after skeleton
@@ -57,21 +57,7 @@ const HomePage = (() => {
     }, 350);
 
     // Render footer
-    const footerEl = container.querySelector('.site-footer');
-    if (footerEl) {
-      footerEl.innerHTML = Footer.render.__proto__ ? '' : '';
-      // Inline footer render
-      footerEl.innerHTML = `
-          <div class="footer-brand">🌿 ${I18n.t('site.name')}</div>
-          <p class="footer-text">${I18n.t('footer.desc')}</p>
-          <div class="footer-links">
-            ${Store.CATEGORIES.map(c => `<a href="#/category/${c.slug}">${Store.getCategoryName(c.slug)}</a>`).join('')}
-          </div>
-          <div class="footer-bottom">
-            &copy; ${new Date().getFullYear()} ${I18n.t('site.name')}. ${I18n.t('footer.rights')}
-          </div>
-        `;
-    }
+    Footer.render();
   }
 
   function _renderCategoryChips() {

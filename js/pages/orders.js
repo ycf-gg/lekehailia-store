@@ -33,7 +33,7 @@ const OrdersPage = (() => {
         const date = new Date(order.date);
         const dateStr = I18n.lang() === 'ar'
             ? date.toLocaleDateString('ar-DZ', { day: 'numeric', month: 'short', year: 'numeric' })
-            : date.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+            : date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
 
         const statusClass = order.status === 'confirmed' ? 'order-status--confirmed' : 'order-status--pending';
         const statusText = order.status === 'confirmed' ? I18n.t('orders.confirmed') : I18n.t('orders.pending');
@@ -52,19 +52,20 @@ const OrdersPage = (() => {
         <div class="order-card__items">
           ${(order.items || []).slice(0, 3).map(item => {
             const color = '#5C7A3A';
-            const initials = (item.name || '??').slice(0, 2);
+            const displayName = item.productId ? Store.getProductName({ id: item.productId, name: item.name }) : (item.name || '');
+            const initials = (displayName || '??').slice(0, 2);
             const imgSrc = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect fill="${color}" width="80" height="80" rx="8"/><text x="40" y="46" font-family="serif" font-size="22" fill="rgba(255,255,255,.3)" text-anchor="middle">${initials}</text></svg>`)}`;
             return `
               <div class="order-card__item">
-                <img src="${imgSrc}" alt="${item.name}" />
+                <img src="${imgSrc}" alt="${displayName}" />
                 <div class="order-card__item-info">
-                  <div class="order-card__item-name">${item.name}</div>
+                  <div class="order-card__item-name">${displayName}</div>
                   <div class="order-card__item-qty">×${item.quantity} · ${I18n.formatPrice(item.price * item.quantity)}</div>
                 </div>
               </div>
             `;
         }).join('')}
-          ${(order.items || []).length > 3 ? `<div style="font-size:.78rem;color:var(--clr-muted);padding-right:50px">+${order.items.length - 3} ${I18n.t('orders.items')}</div>` : ''}
+          ${(order.items || []).length > 3 ? `<div style="font-size:.78rem;color:var(--clr-muted);padding-inline-start:50px">+${order.items.length - 3} ${I18n.t('orders.items')}</div>` : ''}
         </div>
 
         <div class="order-card__footer">

@@ -26,6 +26,12 @@ const ConfirmDialog = (() => {
     function show(message, onConfirm) {
         _onConfirm = onConfirm;
         const overlay = document.getElementById('confirm-dialog');
+        const titleEl = document.getElementById('confirm-dialog-title');
+        const cancelEl = document.getElementById('confirm-cancel');
+        const okEl = document.getElementById('confirm-ok');
+        if (titleEl) titleEl.textContent = I18n.t('confirm.title');
+        if (cancelEl) cancelEl.textContent = I18n.t('confirm.cancel');
+        if (okEl) okEl.textContent = I18n.t('confirm.ok');
         document.getElementById('confirm-dialog-msg').textContent = message;
         overlay.classList.add('open');
         overlay.setAttribute('aria-hidden', 'false');
@@ -50,7 +56,7 @@ const SEO = (() => {
         const siteName = I18n.t('site.name');
         document.title = title + ' — ' + siteName;
         const meta = document.querySelector('meta[name="description"]');
-        if (meta) meta.setAttribute('content', description);
+        if (meta) meta.setAttribute('content', description || I18n.t('site.meta.desc'));
     }
     return { update };
 })();
